@@ -1,0 +1,6 @@
+# Puzzle inputs and examples: AoC asks not to publish inputs or puzzle text
+input.txt
+test-input*.txt
+
+__pycache__/
+.venv/
