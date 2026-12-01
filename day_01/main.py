@@ -7,6 +7,9 @@ Run with example input:  python day_01/main.py -t
 import sys
 import time
 from pathlib import Path
+from tokenize import Number
+import itertools
+import operator
 
 HERE = Path(__file__).parent
 
@@ -14,8 +17,38 @@ HERE = Path(__file__).parent
 def parse(text: str):
     return text.strip().splitlines()
 
+def most_common(list):
+    sorted_list = sorted((x, i) for i, x in enumerate(list))
+
+    groups = itertools.groupby(sorted_list, key=operator.itemgetter(0))
+
+    def _auxfun(g):
+        item, iterable = g
+        count = 0
+        min_index = len(list)
+
+        for _, where in iterable:
+            count += 1
+            min_index = min(min_index, where)
+
+        return count, -min_index
+
+    return max(groups, key=_auxfun)[0]
 
 def part_1(data):
+    print("data original", data)
+
+    numbers_list = []
+
+    for num in data:
+        casted_num = int(num)
+        numbers_list.append(casted_num)
+
+    print("numbers", numbers_list)
+
+    print ("most common", most_common(numbers_list))
+
+    # For later - find all 3 most common numbers and then multiply them
     return None
 
 
