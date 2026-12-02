@@ -6,11 +6,8 @@ Run with example input:  python day_01/main.py -t
 
 import sys
 import time
-from pathlib import Path
-from tokenize import Number
-# import itertools
-# import operator
 from collections import Counter
+from pathlib import Path
 
 HERE = Path(__file__).parent
 
@@ -18,29 +15,19 @@ HERE = Path(__file__).parent
 def parse(text: str):
     return text.strip().splitlines()
 
-# def most_common(list):
-#     sorted_list = sorted((x, i) for i, x in enumerate(list))
-
-#     groups = itertools.groupby(sorted_list, key=operator.itemgetter(0))
-
-#     def _auxfun(g):
-#         item, iterable = g
-#         count = 0
-#         min_index = len(list)
-
-#         for _, where in iterable:
-#             count += 1
-#             min_index = min(min_index, where)
-
-#         return count, -min_index
-
-#     return max(groups, key=_auxfun)[0]
 
 def most_common_n_numbers(nums: list[int], n: int) -> list[int]:
     x = Counter(nums)
     y = x.most_common(n)
 
     return [i[0] for i in y]
+
+
+def least_common_n_numbers(nums: list[int], n: int) -> list[int]:
+    x = Counter(nums)
+
+    return [num for num, count in x.most_common()[: -n - 1 : -1]]
+
 
 def mult_list(num_list: list[int]) -> int:
     res = 1
@@ -50,8 +37,8 @@ def mult_list(num_list: list[int]) -> int:
 
     return res
 
+
 def part_1(data):
-    # print("data original", data)
 
     numbers_list = []
 
@@ -59,13 +46,7 @@ def part_1(data):
         casted_num = int(num)
         numbers_list.append(casted_num)
 
-    # print("numbers", numbers_list)
-
-    # print ("most common", most_common(numbers_list))
-
     first_3_common_numbers = most_common_n_numbers(numbers_list, 3)
-
-    # print('First 3 most common numbers: ', first_3_common_numbers)
 
     result = mult_list(first_3_common_numbers)
 
@@ -73,7 +54,17 @@ def part_1(data):
 
 
 def part_2(data):
-    return None
+    numbers_list = []
+
+    for num in data:
+        casted_num = int(num)
+        numbers_list.append(casted_num)
+
+    first_3_least_common_numbers = least_common_n_numbers(numbers_list, 3)
+
+    result = mult_list(first_3_least_common_numbers)
+
+    return result
 
 
 def input_path(part: int, test: bool) -> Path:
