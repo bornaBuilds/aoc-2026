@@ -18,8 +18,10 @@ def parse(text: str):
     return text.strip()
 
 
-def get_program_indexes(program: list[str]) -> list[int]:
+def get_program_indexes(program: list[str], skip_first: bool = False) -> list[int]:
     stream = enumerate(cycle(REPEATING_PATTERN))
+    if skip_first:
+        next(stream)  # Consume (0, 'r') so the first move starts at index 1
 
     virtual_indexes = [next(idx for idx, char in stream if char == t) for t in program]
 
@@ -41,11 +43,40 @@ def add_list(num_list: list[int]) -> int:
     return res
 
 
-def part_1(data):
+def maximize_input_order_distance(program: list[str]) -> list[str]:
+    remaining = program.copy()
+    ordered_program = []
 
+    current_virtual_index = 0
+
+    while remaining:
+        best_index = -1
+        max_distance = -1
+        chosen_next_virtual_index = -1
+
+        for i, letter in enumerate(remaining):
+            distance = 1
+            while True:
+                check_index = current_virtual_index + distance
+                if REPEATING_PATTERN[check_index % len(REPEATING_PATTERN)] == letter:
+                    break
+                distance += 1
+
+            if distance > max_distance:
+                max_distance = distance
+                best_index = i
+                chosen_next_virtual_index = current_virtual_index + distance
+
+        ordered_program.append(remaining.pop(best_index))
+        current_virtual_index = chosen_next_virtual_index
+
+    return ordered_program
+
+
+def part_1(data):
     list_letters = list(data)
 
-    matched_program_path_indexes = get_program_indexes(list_letters)
+    matched_program_path_indexes = get_program_indexes(list_letters, skip_first=False)
 
     final_program_path_indexes = [0] + matched_program_path_indexes
 
@@ -57,7 +88,19 @@ def part_1(data):
 
 
 def part_2(data):
-    return None
+    list_letters = list(data)
+
+    best_order = maximize_input_order_distance(list_letters)
+
+    matched_program_path_indexes = get_program_indexes(best_order, skip_first=True)
+
+    final_program_path_indexes = [0] + matched_program_path_indexes
+
+    program_distances = get_waypoint_distances(final_program_path_indexes)
+
+    total_distance = add_list(program_distances)
+
+    return total_distance
 
 
 def input_path(part: int, test: bool) -> Path:
