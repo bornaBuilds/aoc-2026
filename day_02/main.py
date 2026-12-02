@@ -1,4 +1,4 @@
-"""Day 2: <puzzle title>
+"""Day 2: Fulminating Farmland
 
 Run with real input:     python day_02/main.py
 Run with example input:  python day_02/main.py -t
@@ -6,17 +6,54 @@ Run with example input:  python day_02/main.py -t
 
 import sys
 import time
+from itertools import cycle, pairwise
 from pathlib import Path
 
 HERE = Path(__file__).parent
 
+REPEATING_PATTERN = ["r", "o", "y", "g", "b", "v"]
+
 
 def parse(text: str):
-    return text.strip().splitlines()
+    return text.strip()
+
+
+def get_program_indexes(program: list[str]) -> list[int]:
+    stream = enumerate(cycle(REPEATING_PATTERN))
+
+    virtual_indexes = [next(idx for idx, char in stream if char == t) for t in program]
+
+    return virtual_indexes
+
+
+def get_waypoint_distances(program_path: list[int]) -> list[int]:
+    distances = [b - a for a, b in pairwise(program_path)]
+
+    return distances
+
+
+def add_list(num_list: list[int]) -> int:
+    res = 0
+
+    for num in num_list:
+        res = res + num
+
+    return res
 
 
 def part_1(data):
-    return None
+
+    list_letters = list(data)
+
+    matched_program_path_indexes = get_program_indexes(list_letters)
+
+    final_program_path_indexes = [0] + matched_program_path_indexes
+
+    program_distances = get_waypoint_distances(final_program_path_indexes)
+
+    total_distance = add_list(program_distances)
+
+    return total_distance
 
 
 def part_2(data):
