@@ -1,4 +1,4 @@
-"""Day 4: <puzzle title>
+"""Day 4: Perilous Pier
 
 Run with real input:     python day_04/main.py
 Run with example input:  python day_04/main.py -t
