@@ -14,6 +14,7 @@ HERE = Path(__file__).parent
 def parse(text: str):
     return text.strip().splitlines()
 
+
 def minimum_pattern_instructions(barcodes: list[str]) -> list[int]:
     minimum_instructions = []
 
@@ -25,6 +26,32 @@ def minimum_pattern_instructions(barcodes: list[str]) -> list[int]:
                 len({barcode[i] for i in range(start, n, p) if barcode[i] != "?"}) <= 1
                 for start in range(p)
             ):
+                minimum_instructions.append(p)
+                break
+
+    return minimum_instructions
+
+
+def minimum_pattern_instructions_faster(barcodes: list[str]) -> list[int]:
+    minimum_instructions = []
+
+    for barcode in barcodes:
+        n = len(barcode)
+
+        for p in range(1, n + 1):
+            valid = True
+            for start in range(p):
+                expected = None
+                for i in range(start, n, p):
+                    ch = barcode[i]
+                    if ch != "?":
+                        if expected is None:
+                            expected = ch
+                        elif ch != expected:
+                            valid = False
+                            break
+
+            if valid:
                 minimum_instructions.append(p)
                 break
 
@@ -44,7 +71,11 @@ def part_1(data):
 
 
 def part_2(data):
-    return None
+    giant_barcode = "".join(line.strip() for line in data)
+
+    minimum_number_of_instructions = minimum_pattern_instructions_faster([giant_barcode])[0]
+
+    return minimum_number_of_instructions
 
 
 def input_path(part: int, test: bool) -> Path:
