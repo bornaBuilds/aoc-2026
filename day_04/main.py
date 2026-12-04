@@ -73,7 +73,9 @@ def part_1(data):
 def part_2(data):
     giant_barcode = "".join(line.strip() for line in data)
 
-    minimum_number_of_instructions = minimum_pattern_instructions_faster([giant_barcode])[0]
+    minimum_number_of_instructions = minimum_pattern_instructions_faster(
+        [giant_barcode]
+    )[0]
 
     return minimum_number_of_instructions
 
