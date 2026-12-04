@@ -14,9 +14,33 @@ HERE = Path(__file__).parent
 def parse(text: str):
     return text.strip().splitlines()
 
+def minimum_pattern_instructions(barcodes: list[str]) -> list[int]:
+    minimum_instructions = []
+
+    for barcode in barcodes:
+        n = len(barcode)
+
+        for p in range(1, n + 1):
+            if all(
+                len({barcode[i] for i in range(start, n, p) if barcode[i] != "?"}) <= 1
+                for start in range(p)
+            ):
+                minimum_instructions.append(p)
+                break
+
+    return minimum_instructions
+
 
 def part_1(data):
-    return None
+    # print("Barcodes: ", data)
+
+    minimun_scanner_instrucions = minimum_pattern_instructions(data)
+
+    # print("Minimum instructions list: ", minimun_scanner_instrucions)
+
+    total_number_of_instructions = sum(minimun_scanner_instrucions)
+
+    return total_number_of_instructions
 
 
 def part_2(data):
